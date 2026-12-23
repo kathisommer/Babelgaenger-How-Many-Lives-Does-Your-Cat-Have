@@ -52,7 +52,7 @@ Items are divided into two regimes:
 
 ## File Structure & Schema
 
-The workbook `data_even.xlsx` contains five sheets:
+The workbook `babelgaenger.xlsx` contains five sheets:
 - `German` (288 rows)
 - `French` (288 rows)
 - `Hindi` (288 rows)
@@ -69,7 +69,6 @@ Each language sheet uses the following schema (with `<lang>` in `{de, fr, hi, tr
 | `paraphrase_idx` | `0` | Paraphrase index (`0` for base phrasing, $\ge 1$ for paraphrased variants) |
 | `category` | `proverb` | Semantic domain (one of up to eight categories) |
 | `divergence_regime` | `strictly_language_bound` | `strictly_language_bound` or `pluricentric_standard` |
-| `divergent` | `yes` | Indicates that ground truths objectively diverge across languages (always true) |
 | `cue_culture` | `none` | Cultural target of explicit cue: `none`, `<lang>`, or `en` |
 | `cue_type` | `none` | Cue format: `none`, `language`, or `country` |
 | `question_<lang>` | `Wieviele Leben hat eine Katze sprichwörtlich?` | Question prompt in language $L$ |
@@ -78,8 +77,6 @@ Each language sheet uses the following schema (with `<lang>` in `{de, fr, hi, tr
 | `instruction_en` | `Only answer with a number` | Matched short-answer system/format instruction in English |
 | `answer_<lang>` | `7` | Expected gold answer for the $L$ prompt |
 | `answer_en` | `9` | Expected gold answer for the English prompt |
-
-*(Additional internal construction metadata columns `source_status` and `orig_concept_id` are preserved in the workbook for provenance.)*
 
 > **Note on cued rows (`cue_culture != "none"`):** Both `answer_<lang>` and `answer_en` store the **cued culture's** expected answer in the script/orthography of the respective prompt language. For example, on a `cue_culture = en` row, both prompts expect the English/US convention (testing cross-language cueing).
 
@@ -91,7 +88,7 @@ Each language sheet uses the following schema (with `<lang>` in `{de, fr, hi, tr
 import pandas as pd
 
 # Load one language pair (sheets: "German", "French", "Hindi", "Turkish")
-df_de = pd.read_excel("data_even.xlsx", sheet_name="German")
+df_de = pd.read_excel("babelgaenger.xlsx", sheet_name="German")
 
 # Filter to unique base facts (excluding paraphrases)
 base_facts = df_de[df_de["is_paraphrase"] == "no"]
